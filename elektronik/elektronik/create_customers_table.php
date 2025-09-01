@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up()
+    {
+        Schema::create('customers', function (Blueprint $table) {
+            $table->id();
+            $table->string('customer_name', 100);
+            $table->string('customer_phone', 20);
+            $table->string('customer_email', 100)->nullable();
+            $table->text('customer_address')->nullable();
+            $table->timestamps();
+            
+            // Index untuk performa
+            $table->index('customer_phone');
+            $table->index('customer_email');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down()
+    {
+        Schema::dropIfExists('customers');
+    }
+};
